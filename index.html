@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أكاديمية عبد الكريم لتعليم لغة الإشارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#16213e;--mute:#55607a;--brand:#1f2a5a;--accent:#f2a900;--line:#dde2ec;--ok:#1b7f4b}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1424;--card:#172038;--ink:#eef1f8;--mute:#a4aec6;--brand:#8fa2ff;--accent:#f2b92e;--line:#2a3555;--ok:#4cc38a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--brand);color:#fff;padding:44px 0 36px}
+@media (prefers-color-scheme:dark){header.hero{background:#1a2347}}
+.hero h1{font-size:1.9rem;font-weight:800;line-height:1.4;margin:0 0 10px}
+.hero p{margin:0 0 20px;opacity:.9;max-width:34em}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--accent);color:#1a1a1a}
+section{padding:30px 0 6px}
+h2{font-size:1.4rem;font-weight:800;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:1.1rem}
+.card p{margin:0;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:8px;margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price b{font-size:1.15rem;color:var(--brand)}
+ul.steps{padding:0 20px 0 0;margin:0}
+ul.steps li{margin-bottom:6px}
+label.agree{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:14px 0}
+label.agree input{width:22px;height:22px;margin-top:5px;flex:none}
+.contact{display:flex;gap:10px;flex-wrap:wrap}
+.contact a{flex:1 1 160px;text-align:center;background:var(--brand);color:#fff;border-radius:10px;padding:12px;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){.contact a{color:#0e1424}}
+.contact a[aria-disabled="true"]{opacity:.4;pointer-events:none}
+#msg{color:var(--mute);min-height:1.8em}
+footer{padding:26px 0 40px;color:var(--mute);text-align:center;font-size:.9rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>أكاديمية عبد الكريم<br>لتعليم لغة الإشارة</h1>
+    <p>تعلّم لغة الإشارة خطوة بخطوة، من المستوى الأول إلى الخامس، في مجموعات صغيرة تبدأ كل شهر.</p>
+    <a class="btn main" href="#register">سجّل الآن</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>عن الأكاديمية</h2>
+  <div class="card">
+    <p>أنا عبد الكريم، أدرّس لغة الإشارة بالصور والفيديوهات والشرح المكتوب، حتى يتعلم كل طالب بسهولة وبوتيرته. التعليم يتكيّف مع تخصص كل مجموعة.</p>
+  </div>
+</section>
+
+<section id="levels">
+  <h2>المستويات</h2>
+  <div id="levelsBox"></div>
+</section>
+
+<section id="groups">
+  <h2>المجموعات والأسعار</h2>
+  <p>مجموعة جديدة كل شهر، وجلسة واحدة لكل مستوى. المجموعة القادمة تبدأ في: <b id="nextMonth"></b></p>
+  <div id="priceBox"></div>
+</section>
+
+<section id="exam">
+  <h2>الاختبار والشهادة</h2>
+  <div class="card">
+    <p>يُجرى اختبار قبل نهاية كل جلسة بخمسة أيام. بعده تصلك النتيجة مع شهادة نجاح أو رسوب. لا يمكنك الانتقال إلى المستوى التالي إلا بعد النجاح في المستوى الحالي.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>شروط الأكاديمية وقواعدها</h2>
+  <div class="card">
+    <ul class="steps">
+      <li>تسجيل المجموعة الجديدة يتم قبل بدايتها بالتواصل المباشر معي.</li>
+      <li>الانتقال إلى المستوى التالي بعد النجاح في المستوى الحالي.</li>
+      <li>محتوى الدروس خاص بالمسجلين فقط، ولا يجوز نسخه أو نشره.</li>
+      <li>الرد على الرسائل يكون في أوقات العمل فقط.</li>
+      <li>تفاصيل الدفع تُحدَّد عند التواصل معي، ولا تُكتب على هذه الصفحة.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="register">
+  <h2>التسجيل</h2>
+  <div class="card">
+    <label class="agree"><input type="checkbox" id="agree"><span>قرأتُ شروط الأكاديمية وقواعدها وأوافق عليها.</span></label>
+    <div class="contact">
+      <a id="wa" href="#" aria-disabled="true" data-k="whatsapp">واتساب</a>
+      <a id="ms" href="#" aria-disabled="true" data-k="messenger">ماسنجر</a>
+    </div>
+    <p id="msg" role="status">وافق على الشروط أولًا لتفعيل أزرار التواصل.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>© أكاديمية عبد الكريم لتعليم لغة الإشارة</footer>
+
+<script>
+/* ===== إعدادات يمكنك تعديلها هنا ===== */
+// روابط التواصل: ضع الرابط بين علامتي الاقتباس، مثل: "https://wa.me/213XXXXXXXXX"
+var LINKS = { whatsapp: "", messenger: "" };
+
+// الأسعار بالدينار الجزائري، يمكنك تغيير كل رقم بحرية
+var PRICES = [
+  { name: "طالب جامعي", price: 2000 },
+  { name: "موظف", price: 2000 },
+  { name: "طبيب مختص", price: 2000 }
+];
+
+// المستويات: يمكنك تعديل العنوان والوصف
+var LEVELS = [
+  { t: "المستوى 1: الأساسيات", d: "الحروف العربية والفرنسية بلغة الإشارة، مع شرح مكتوب للكلمات." },
+  { t: "المستوى 2", d: "كلمات وعبارات الحياة اليومية. يُضاف المحتوى قريبًا." },
+  { t: "المستوى 3", d: "جمل كاملة وحوارات قصيرة. يُضاف المحتوى قريبًا." },
+  { t: "المستوى 4", d: "حوارات أطول وسرعة أكبر في التعبير. يُضاف المحتوى قريبًا." },
+  { t: "المستوى 5", d: "الطلاقة والتطبيق حسب تخصص المجموعة. يُضاف المحتوى قريبًا." }
+];
+/* ===================================== */
+
+function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; e.innerHTML=html; return e; }
+
+var lb = document.getElementById("levelsBox");
+LEVELS.forEach(function(l,i){
+  var c = el("div","card",
+    "<h3>"+l.t+"</h3><p>"+l.d+"</p>"+
+    '<div class="bar" aria-hidden="true"><i style="width:'+((i+1)*20)+'%"></i></div>'+
+    "<p>المرحلة "+(i+1)+" من 5</p>");
+  c.id = "level"+(i+1);
+  lb.appendChild(c);
+});
+
+var pb = document.getElementById("priceBox");
+PRICES.forEach(function(p){
+  pb.appendChild(el("div","card price","<span>"+p.name+"</span><b>"+p.price+" دج</b>"));
+});
+pb.appendChild(el("p","","<small>السعر لكل جلسة (مستوى واحد)، ويختلف حسب التخصص.</small>"));
+
+try{
+  var d = new Date(); d = new Date(d.getFullYear(), d.getMonth()+1, 1);
+  document.getElementById("nextMonth").textContent = d.toLocaleDateString("ar-DZ",{month:"long",year:"numeric"});
+}catch(e){ document.getElementById("nextMonth").textContent = "الشهر القادم"; }
+
+var agree = document.getElementById("agree"), msg = document.getElementById("msg");
+var btns = document.querySelectorAll(".contact a");
+function refresh(){
+  var ok = agree.checked, missing = false;
+  btns.forEach(function(b){
+    var link = LINKS[b.getAttribute("data-k")];
+    if(ok && link){ b.href = link; b.target = "_blank"; b.rel = "noopener"; b.setAttribute("aria-disabled","false"); }
+    else { b.href = "#"; b.removeAttribute("target"); b.setAttribute("aria-disabled","true"); if(ok) missing = true; }
+  });
+  msg.textContent = !ok ? "وافق على الشروط أولًا لتفعيل أزرار التواصل."
+    : (missing ? "رابط التواصل سيُضاف قريبًا." : "يمكنك الآن التواصل معي للتسجيل.");
+}
+agree.addEventListener("change", refresh);
+refresh();
+</script>
+</body>
+</html>
